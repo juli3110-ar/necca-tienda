@@ -4,7 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="description" content="Kavantia: piezas únicas customizadas a mano en Rosario. Por ahora, por encargo.">
-<style>:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0;padding:0}img{max-width:100%}[hidden]{display:none!important}</style>
+<style>:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0;padding:0}img{max-width:100%}[hidden]{display:none!important}.kvi{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:28px 0 36px;padding:22px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);text-align:center}
+.kvi>div{display:flex;flex-direction:column;align-items:center;gap:6px}
+.kvi-ic{width:52px;height:52px;border:1px solid var(--line);border-radius:50%;display:grid;place-items:center;color:var(--fg)}
+.kvi-ic svg{width:30px;height:30px}
+.kvi b{font-family:var(--display);font-weight:400;font-size:11px;letter-spacing:.2em;text-transform:uppercase;margin-top:4px}
+.kvi small{color:var(--muted);font-size:12px;line-height:1.35}.ann-static{text-align:center;padding:9px 12px;font-size:10px;letter-spacing:.14em;text-transform:uppercase;background:#000;color:#fff;white-space:normal}.ann-static span{animation:none!important;display:inline}.top .logo{visibility:hidden}.bigmark{background:var(--head);color:#fff;text-align:center;font-family:var(--display);font-weight:500;font-size:clamp(34px,9.6vw,110px);letter-spacing:.34em;padding-left:.34em;line-height:1;padding-top:18px;padding-bottom:24px;border-bottom:1px solid var(--line)}</style>
 <title>Kavantia</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -550,12 +555,7 @@ body.editing { padding-bottom: 120px; }
   <symbol id="g-set" viewBox="0 0 100 140"><path d="M38 8l-14 8 5 12 6-3v28h30V25l6 3 5-12-14-8c-2 6-22 6-24 0z M30 64h40l8 66H58l-8-40-8 40H22z" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/></symbol>
 </svg>
 
-<div class="announce" aria-label="Beneficios">
-  <div class="announce-track">
-    <span>Diseños únicos, hechos a mano</span><span class="an-free" hidden>Envío gratis a sucursal del Correo</span><span>Pagá con Mercado Pago</span><span>Encargá el tuyo con tus medidas</span><span>Novedades cada jueves 20 h</span>
-    <span aria-hidden="true">Diseños únicos, hechos a mano</span><span aria-hidden="true" class="an-free" hidden>Envío gratis a sucursal del Correo</span><span aria-hidden="true">Pagá con Mercado Pago</span><span aria-hidden="true">Encargá el tuyo con tus medidas</span><span aria-hidden="true">Novedades cada jueves 20 h</span>
-  </div>
-</div>
+<div class="announce ann-static" aria-label="Beneficios"><span>Envíos a todo el país · Piezas únicas hechas a mano</span></div>
 
 <header class="top">
   <div class="wrap">
@@ -583,17 +583,14 @@ body.editing { padding-bottom: 120px; }
   </div>
 </header>
 
+<div class="bigmark" aria-hidden="true">KAVANTIA</div>
 <section class="hero" id="hero"></section>
 <main class="wrap">
-  <section class="kvh" id="como-funciona" aria-labelledby="how-t">
-    <h2 id="how-t">Cómo funciona</h2>
-    <p class="kvh-lead">Cada jean lo customizo a mano, uno por uno. Los diseños son únicos y no hay dos jeans iguales: cada pieza existe una sola vez.</p>
-    <div class="kvh-grid">
-      <div><h3>En stock</h3><p>Es exactamente el jean de las fotos. En cada uno vas a ver su talle y sus medidas reales. Si te queda, tocá “Comprar”.</p></div>
-      <div><h3>Por encargo</h3><p>Si no está tu talle, tocá “Quiero encargar el mío” y dejanos tus medidas. Lo hago con el mismo diseño sobre otro jean, así que el tono o el corte pueden variar un poco.</p></div>
-      <div><h3>Tiempos</h3><p>Lo que está en stock sale enseguida. Los encargos tardan de 10 a 15 días.</p></div>
-    </div>
-  </section>
+  <section class="kvi" id="como-funciona" aria-label="Cómo funciona">
+ <div><span class="kvi-ic"><svg viewBox="0 0 48 48"><path d="M14 34 34 14M30 10l8 8M12 36l-2 4 4-2" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="35" cy="13" r="2.2" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></span><b>Hecho a mano</b><small>Cada pieza es única</small></div>
+ <div><span class="kvi-ic"><svg viewBox="0 0 48 48"><path d="M10 22 24 8h14v14L24 36z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><circle cx="31" cy="15" r="2.4" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M17 23l4 4 8-8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span><b>En stock</b><small>Es el de la foto</small></div>
+ <div><span class="kvi-ic"><svg viewBox="0 0 48 48"><rect x="6" y="18" width="36" height="12" rx="2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M12 18v5M18 18v3M24 18v5M30 18v3M36 18v5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></span><b>Por encargo</b><small>A tu medida · 10 a 15 días</small></div>
+</section>
   <h2 class="filters" id="filters">Todo</h2>
   <div class="q-chip" id="q-chip" hidden></div>
   <div class="toolbar">
