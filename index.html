@@ -1034,13 +1034,13 @@ const DEFAULT_FAQ = [
   { q: '¿El encargo queda igual al de la foto?', a: 'Seguimos el mismo diseño, pero cada pieza se hace a mano sobre una prenda distinta. Por eso el diseño, el tono o el corte pueden variar un poco: no hay dos iguales.' },
   { q: '¿Y si no consiguen una prenda para mi encargo?', a: 'Te avisamos por WhatsApp apenas nos damos cuenta y te ofrecemos otra opción parecida, con fotos. Si no te convence, te devolvemos el 100% por Mercado Pago.' },
   { q: '¿Las prendas tienen cambio?', a: 'No. Cada pieza es única y está customizada a mano, por eso no tiene cambio. Antes de comprar fijate su talle y sus medidas reales.' },
-  { q: '¿Cómo son los envíos?', a: 'Enviamos a todo el país por Correo Argentino. A sucursal es gratis, y a domicilio tiene un costo adicional que ves antes de pagar. Llega en 2 a 5 días hábiles desde que lo despachamos.\nEn Rosario también podés retirar gratis.' },
+  { q: '¿Cómo son los envíos?', a: 'Enviamos a todo el país por Correo Argentino. Podés elegir envío a sucursal o a domicilio. El costo depende de tu zona y lo ves antes de pagar. Llega en 2 a 5 días hábiles desde que lo despachamos.\nEn Rosario también podés retirar gratis.' },
   { q: '¿Cómo pago?', a: 'Desde la página con Mercado Pago: tarjeta de crédito, débito o dinero en cuenta.' },
   { q: '¿Puedo cancelar mi compra?', a: 'Las prendas en stock, sí: tenés 10 días desde que la recibís, mirá “Cancelá tu compra”. Los encargos hechos con tus medidas no, porque se hacen especialmente para vos.' },
   { q: '¿Cuándo suben prendas nuevas?', a: 'Las mostramos primero en Instagram y TikTok. Seguinos para verlas antes de que se vendan.' }
 ];
 /* A saved list that still carries the old shop's rules (cash, exchanges, size guide…) is replaced by the current one. */
-const FAQ_STALE = ['en efectivo', 'hasta 7 días', 'guía de talles', 'antes de las 15 h', 'próxima tanda', 'jueves a las 20'];
+const FAQ_STALE = ['A sucursal es gratis', 'en efectivo', 'hasta 7 días', 'guía de talles', 'antes de las 15 h', 'próxima tanda', 'jueves a las 20'];
 const faqStale = f => { const t = JSON.stringify(f); return FAQ_STALE.some(x => t.includes(x)); };
 const curFaq = () => { const f = (editing && draft ? draft : saved).faq; return Array.isArray(f) && f.length && !faqStale(f) ? f : DEFAULT_FAQ; };
 function renderFaq() {
@@ -1248,7 +1248,7 @@ function cleanCart() { cart = cart.filter(l => findP(l.id)); }
 
 const PROVINCIAS = ['Buenos Aires', 'CABA', 'Catamarca', 'Chaco', 'Chubut', 'Córdoba', 'Corrientes', 'Entre Ríos', 'Formosa', 'Jujuy', 'La Pampa', 'La Rioja', 'Mendoza', 'Misiones', 'Neuquén', 'Río Negro', 'Salta', 'San Juan', 'San Luis', 'Santa Cruz', 'Santa Fe', 'Santiago del Estero', 'Tierra del Fuego', 'Tucumán'];
 const SHIP_NOTA = 'Llega en 2 a 5 días hábiles por Correo Argentino.';
-const shipCfg = () => { const c = Object.assign({ local: '2000', nota: SHIP_NOTA, prov: {}, suc: {} }, (editing && draft ? draft : saved).ship || {}); c.prov = c.prov || {}; c.suc = c.suc || {}; c.sucGratis = !c.sucPago; if (!c.nota || c.nota === 'Llega en 3 a 7 días hábiles por Correo Argentino o Andreani.') c.nota = SHIP_NOTA; return c; };
+const shipCfg = () => { const c = Object.assign({ local: '2000', nota: SHIP_NOTA, prov: {}, suc: {} }, (editing && draft ? draft : saved).ship || {}); c.prov = c.prov || {}; c.suc = c.suc || {}; c.sucGratis = c.sucPago === false; if (!c.nota || c.nota === 'Llega en 3 a 7 días hábiles por Correo Argentino o Andreani.') c.nota = SHIP_NOTA; return c; };
 const sucGratis = () => Boolean(shipCfg().sucGratis);
 const hasSuc = () => sucGratis() || Object.values(shipCfg().suc).some(v => Number(v) > 0);
 const cp4 = cp => (String(cp || '').match(/\d{4}/) || [''])[0];
@@ -2010,7 +2010,7 @@ function openShipEditor() {
     </div>
     <div class="field"><span class="field-label">Envío a sucursal del Correo, por provincia ($)</span>
       <label style="display:flex;align-items:center;gap:10px;margin:4px 0 10px;font-size:15px;text-transform:none;letter-spacing:0"><input type="checkbox" id="sh-suc-gratis" ${edItem.sucGratis ? 'checked' : ''} style="width:20px;height:20px"> Envío gratis a sucursal en todo el país</label>
-      <p class="small">Viene marcado: el envío a sucursal es gratis y los precios de abajo no se usan. Desmarcalo solo si querés cobrarlo.</p>
+      <p class="small">Viene desmarcado: el envío a sucursal se cobra según los precios de abajo. Marcalo solo si querés que sea gratis.</p>
       <div class="ship-fill"><input type="text" id="sh-all-s" inputmode="numeric" autocomplete="off" placeholder="Mismo precio para todas"><button type="button" class="ghost" id="sh-apply-s">Aplicar</button></div>
       <div class="ship-grid">${PROVINCIAS.map((p, i) => `<label>${p}<input type="text" id="sh-s-${i}" inputmode="numeric" autocomplete="off" value="${Number(edItem.suc[p]) ? Number(edItem.suc[p]).toLocaleString('es-AR') : ''}"></label>`).join('')}</div>
     </div>

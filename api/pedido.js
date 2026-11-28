@@ -70,7 +70,7 @@ export async function POST(request) {
 
   const subtotal = items.reduce((s, i) => s + i.precio * i.cantidad, 0);
   const descuento = pago === 'transferencia' ? subtotal - transferPrice(subtotal) : 0;
-  const sucOk = !(state.ship && state.ship.sucPago) || (state.ship.suc && Object.values(state.ship.suc).some(v => Number(v) > 0));
+  const sucOk = Boolean(state.ship && state.ship.sucPago === false) || Boolean(state.ship && state.ship.suc && Object.values(state.ship.suc).some(v => Number(v) > 0));
   const q = entrega === 'envio' ? shipQuote(state, provincia, cp, body.modo === 'sucursal' && sucOk ? 'sucursal' : 'domicilio') : null;
   const modo = q ? (q.suc ? 'sucursal' : 'domicilio') : '';
   const envio = q ? q.price : 0;
