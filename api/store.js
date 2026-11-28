@@ -46,7 +46,9 @@ export async function POST(request) {
       addRandomSuffix: true,
       contentType: 'application/json'
     });
-    const old = (await latest()).filter(b => b.url !== saved.url).map(b => b.url);
+    // Keep the last 10 saves as backups; only delete older ones.
+    const all = (await latest()).filter(b => b.url !== saved.url);
+    const old = all.slice(9).map(b => b.url);
     if (old.length) await del(old);
     return json({ ok: true, state });
   } catch (err) {
