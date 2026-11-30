@@ -70,7 +70,9 @@ export function cleanState(input) {
       img: safeImg(hero.img),
       alt: str(hero.alt, 160),
       eyebrow: str(hero.eyebrow, 60),
-      title: str(hero.title, 60)
+      title: str(hero.title, 60),
+      banner: safeImg(hero.banner),
+      btxt: str(hero.btxt, 60)
     },
     contact: {
       instagram: str(contact.instagram, 60),
