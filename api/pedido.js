@@ -47,9 +47,20 @@ export async function POST(request) {
     if (l.size === 'ENC') {
       if (p.noEnc) return json({ error: 'no_enc', message: p.name + ' no se puede encargar por ahora. Sacalo de tu bolsa para seguir.' }, 409);
       const med = {};
-      for (const k of ['cintura', 'cadera', 'entrepierna', 'altura', 'busto', 'talle']) { const v = str(l.med && l.med[k], 12); if (v) med[k] = v; }
+      const baseId = str(l.med && l.med.baseId, 40);
+      const base = baseId ? (state.bases || []).find(b => b.id === baseId) : null;
+      if (baseId && !base) return json({ error: 'no_base', message: 'La base que elegiste para ' + p.name + ' ya no está disponible. Sacala de tu bolsa y elegí otra.' }, 409);
+      if (base) {
+        const T = { bajo: 'tiro bajo', medio: 'tiro medio', alto: 'tiro alto' };
+        med.talle = base.talle;
+        med.base = [base.code ? 'Base ' + base.code : 'Base', base.color, T[base.tiro], base.corte].filter(Boolean).join(' · ');
+        const m = ['cintura', 'cadera', 'tiro', 'largo'].filter(k => base.jm && base.jm[k]).map(k => k + ' ' + base.jm[k]).join(', ');
+        if (m) med.base += ' (' + m + ' cm)';
+        med.base = med.base.slice(0, 160);
+      }
+      for (const k of ['cintura', 'cadera', 'entrepierna', 'altura', 'busto', 'talle']) { const v = str(l.med && l.med[k], 12); if (v && !(base && k === 'talle')) med[k] = v; }
       const nota = str(l.med && l.med.nota, 140); if (nota) med.nota = nota;
-      if (Object.keys(med).filter(k => k !== 'talle' && k !== 'nota').length < 2) return json({ error: 'missing', message: 'Para el encargo de ' + p.name + ' faltan tus medidas.' }, 400);
+      if (!base && Object.keys(med).filter(k => k !== 'talle' && k !== 'nota').length < 2) return json({ error: 'missing', message: 'Para el encargo de ' + p.name + ' faltan tus medidas.' }, 400);
       const names0 = (Array.isArray(p.colors) && p.colors.length ? p.colors.map(c => c.n) : [p.color]).filter(Boolean);
       items.push({ id: p.id, nombre: p.name, color: names0.includes(l.color) ? l.color : (names0[0] || ''), talle: 'Por encargo', encargo: true, medidas: med, cantidad: 1, precio: p.price });
       continue;

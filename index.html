@@ -688,6 +688,38 @@ html,body{overflow-x:clip}
  .sp-body .calc{margin:0 auto}
 }
 .sp-body ul li{align-content:start}
+
+/* ---- encargo con bases ---- */
+.enc-jean{background:transparent!important;border-radius:0!important;border-color:var(--line)!important;gap:14px!important}
+.enc-steps{list-style:none;margin:0;padding:0;display:flex;gap:6px}
+.enc-steps li{flex:1;display:flex;align-items:center;gap:8px;font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);padding-top:8px;border-top:1px solid var(--line)}
+.enc-steps li b{font-weight:400;width:20px;height:20px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;font-size:10px;letter-spacing:0}
+.enc-steps li.on,.enc-steps li.done{color:var(--fg);border-top-color:#a9acb2}
+.enc-steps li.on b{border-color:#d9dbe0}.enc-steps li.done b{background:var(--fg);color:var(--bg);border-color:var(--fg)}
+.enc-q{font-size:11px;letter-spacing:.24em;text-transform:uppercase;margin-top:4px}
+.enc-tsz{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.enc-tsz button{border:1px solid var(--line);background:none;color:var(--fg);padding:10px 4px 8px;font:400 15px var(--body);display:flex;flex-direction:column;align-items:center;gap:2px}
+.enc-tsz button small{font-size:9px;letter-spacing:.1em;color:var(--muted)}
+.enc-tsz button.none{color:var(--muted)}
+.enc-tsz button[aria-pressed="true"]{border-color:var(--fg);background:var(--fg);color:var(--bg)}.enc-tsz button[aria-pressed="true"] small{color:var(--bg)}
+.enc-bases{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.enc-base{display:flex;flex-direction:column;gap:6px;text-align:left;border:1px solid var(--line);background:none;color:var(--fg);padding:0 0 10px;font:inherit;cursor:pointer;transition:border-color .2s}
+.enc-base[aria-pressed="true"]{border-color:var(--fg)}
+.eb-ph{position:relative;display:block;aspect-ratio:3/4;overflow:hidden;background:var(--surface)}
+.eb-ph img{width:100%;height:100%;object-fit:cover;display:block}
+.eb-chk{position:absolute;top:8px;right:8px;width:22px;height:22px;border-radius:50%;border:1px solid rgba(255,255,255,.8);background:rgba(0,0,0,.25)}
+.enc-base[aria-pressed="true"] .eb-chk{background:var(--fg);border-color:var(--fg)}
+.enc-base[aria-pressed="true"] .eb-chk::after{content:"";position:absolute;left:7px;top:3px;width:5px;height:10px;border:solid var(--bg);border-width:0 1.6px 1.6px 0;transform:rotate(45deg)}
+.eb-tt{padding:0 10px;font-size:11px;letter-spacing:.22em;text-transform:uppercase}
+.eb-tags{padding:0 10px;display:flex;flex-wrap:wrap;gap:4px}
+.eb-tags em{font-style:normal;font-size:10px;letter-spacing:.06em;color:var(--muted);border:1px solid var(--line);padding:2px 6px}
+.eb-m{padding:0 10px;display:grid;grid-template-columns:1fr 1fr;gap:2px 8px;font-size:12px}
+.eb-m i{display:block;font-style:normal;font-size:9px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
+.enc-empty{font-size:14px;color:var(--muted);border:1px dashed var(--line);padding:14px}
+.enc-empty a{color:var(--fg)}
+.enc-jean .add[disabled]{opacity:.45}
+.bs-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}.bs-grid .bs-wide{grid-column:1/-1}
+@media(min-width:760px){.enc-bases{grid-template-columns:repeat(3,1fr)}.enc-tsz{grid-template-columns:repeat(7,1fr)}}
 </style>
 </head>
 <body>
@@ -764,8 +796,8 @@ html,body{overflow-x:clip}
       <ul>
         <li id="info-free" hidden><svg class="ti" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7l9-4 9 4-9 4-9-4zM3 7v10l9 4 9-4V7M12 11v10"/></svg><b>Envío gratis</b> A la sucursal del Correo Argentino que elijas, en todo el país.</li>
         <li><svg class="ti" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7M5 10v10h14V10"/></svg><b>A domicilio</b> Por Correo Argentino. El costo lo ves antes de pagar.</li>
-        <li><svg class="ti" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6-7-11a7 7 0 0 1 14 0c0 5-7 11-7 11zM12 12.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5"/></svg><b>Rosario</b> Retirás gratis. Coordinamos punto y horario por WhatsApp.</li>
-        <li><svg class="ti" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 7v5l3 2"/></svg><b>Cuándo sale</b> Lo que está en stock, apenas se acredita el pago. Los encargos, en 10 a 15 días.</li>
+        <li><svg class="ti" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6-7-11a7 7 0 0 1 14 0c0 5-7 11-7 11zM12 12.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5"/></svg><b>Retiros</b> Retiro gratis en zona centro, Rosario. El día y la hora se coordinan por WhatsApp.</li>
+        <li><svg class="ti" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 7v5l3 2"/></svg><b>Cuándo sale</b> Lo que está en stock, apenas se acredita el pago. Los encargos tardan aproximadamente 10 días en hacerse.</li>
         <li><svg class="ti" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 6h12v10H2zM14 10h4l3 3v3h-7M6 19a2 2 0 1 0 0-4 2 2 0 0 0 0 4M17 19a2 2 0 1 0 0-4 2 2 0 0 0 0 4"/></svg><b>Cuánto tarda</b> Una vez despachado, llega en 2 a 5 días hábiles.</li>
         <li><svg class="ti" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7l9-4 9 4-9 4-9-4zM3 7v10l9 4 9-4V7M12 11v10"/></svg><b>Seguimiento</b> Te pasamos el número por WhatsApp para seguirlo en Correo Argentino.</li>
       </ul>
@@ -787,11 +819,12 @@ html,body{overflow-x:clip}
       <h2>Cómo comprar</h2>
       <div class="paths">
         <div class="path"><span class="path-k">01</span><b>En stock</b><p>Es exactamente la pieza de la foto, con su talle y medidas reales. Cuando se vende, no vuelve.</p></div>
-        <div class="path"><span class="path-k">02</span><b>Por encargo</b><p>¿No es tu talle? La hago con el mismo diseño a tu medida, en 10 a 15 días.</p></div>
+        <div class="path"><span class="path-k">02</span><b>Por encargo</b><p>¿No es tu talle? Elegís tu talle y una base, y la hago con el mismo diseño en aproximadamente 10 días.</p></div>
       </div>
       <ol class="steps-list">
-        <li><b>Elegí tu prenda</b> Mirá su talle y sus medidas. Si te queda, tocá “Comprar”. Si no, “Quiero encargar el mío” y completá tus medidas.</li>
-        <li><b>Elegí cómo la recibís</b> <span id="comprar-ship">envío a sucursal del Correo, envío a domicilio (con costo adicional) o retiro gratis en Rosario</span>.</li>
+        <li><b>Elegí el modelo</b> Mirá la foto, su talle y sus medidas. Si te queda, tocá “Comprar”.</li>
+        <li><b>¿Lo querés en tu talle?</b> Tocá “Quiero encargar el mío”, elegí tu talle y vas a ver los jeans base disponibles con sus medidas. Elegís uno y lo hago con el mismo diseño.</li>
+        <li><b>Elegí cómo la recibís</b> <span id="comprar-ship">envío a sucursal del Correo, envío a domicilio (con costo adicional) o retiro gratis en zona centro, Rosario</span>.</li>
         <li><b>Pagá con Mercado Pago</b> Tarjeta de crédito, débito o dinero en cuenta.</li>
         <li><b>Listo</b> Te escribimos por WhatsApp para confirmar y pasarte el seguimiento.</li>
       </ol>
@@ -854,6 +887,7 @@ html,body{overflow-x:clip}
   <button type="button" id="eb-menu">Categorías</button>
   <button type="button" id="eb-faq">Preguntas</button>
   <button type="button" id="eb-ship">Envíos</button>
+  <button type="button" id="eb-bases">Bases</button>
   <button type="button" class="eb-save" id="eb-save">Guardar cambios</button>
   <button type="button" id="eb-exit">Salir</button>
 </div>
@@ -1000,8 +1034,8 @@ const jmLine = p => { const x = jmParts(p); return x.length ? x.map(([t, v]) => 
 const ENC_F = p => isJeanCat(p.cat)
   ? [['cintura', 'Cintura', 1, 'Alrededor de la cintura, donde usás el jean'], ['cadera', 'Cadera', 1, 'En la parte más ancha, con los pies juntos'], ['entrepierna', 'Largo de pierna', 1, 'Desde la entrepierna hasta el tobillo'], ['altura', 'Tu altura', 0, ''], ['talle', 'Talle que usás normalmente', 0, 'Ej: 38']]
   : [['busto', 'Busto', 1, 'En la parte más llena, sin apretar'], ['cintura', 'Cintura', 1, 'En la parte más angosta'], ['cadera', 'Cadera', 0, 'En la parte más ancha'], ['altura', 'Tu altura', 0, ''], ['talle', 'Talle que usás normalmente', 0, 'Ej: M']];
-const ENC_LABEL = { cintura: 'Cintura', cadera: 'Cadera', entrepierna: 'Largo de pierna', altura: 'Altura', busto: 'Busto', talle: 'Talle habitual' };
-const medText = m => Object.keys(ENC_LABEL).filter(k => m && m[k]).map(k => `${ENC_LABEL[k]} ${esc(m[k])}${k === 'talle' ? '' : ' cm'}`).join(' · ') + (m && m.nota ? ` · “${esc(m.nota)}”` : '');
+const ENC_LABEL = { base: 'Base', cintura: 'Cintura', cadera: 'Cadera', entrepierna: 'Largo de pierna', altura: 'Altura', busto: 'Busto', talle: 'Talle' };
+const medText = m => Object.keys(ENC_LABEL).filter(k => m && m[k]).map(k => `${k === 'base' ? '' : ENC_LABEL[k] + ' '}${esc(m[k])}${k === 'talle' || k === 'base' ? '' : ' cm'}`).join(' · ') + (m && m.nota ? ` · “${esc(m.nota)}”` : '');
 let encFor = null, encVals = {};
 function sizeButtons(p, cls) {
   const sel = picked[p.id];
@@ -1195,7 +1229,7 @@ function renderGrid() {
 const DEFAULT_FAQ = [
   { q: '¿Cómo sé si una prenda me queda?', a: 'Cada prenda en stock muestra su talle y sus medidas reales (en los jeans: cintura, cadera, tiro y largo). Comparalas con una prenda tuya que te quede bien.' },
   { q: '¿Qué pasa si no está mi talle?', a: 'Tocá “Quiero encargar el mío” y completá tus medidas. La hacemos para vos con el mismo diseño.\nComo cada pieza se hace a mano sobre una prenda distinta, el modelo, el tono o el corte pueden variar un poco.' },
-  { q: '¿Cuánto tarda un encargo?', a: 'De 10 a 15 días desde que se acredita el pago. Después se suma el tiempo del envío.' },
+  { q: '¿Cuánto tarda un encargo?', a: 'Aproximadamente 10 días desde que se acredita el pago. Después se suma el tiempo del envío.' },
   { q: '¿El encargo queda igual al de la foto?', a: 'Seguimos el mismo diseño, pero cada pieza se hace a mano sobre una prenda distinta. Por eso el diseño, el tono o el corte pueden variar un poco: no hay dos iguales.' },
   { q: '¿Y si no consiguen una prenda para mi encargo?', a: 'Te avisamos por WhatsApp apenas nos damos cuenta y te ofrecemos otra opción parecida, con fotos. Si no te convence, te devolvemos el 100% por Mercado Pago.' },
   { q: '¿Las prendas tienen cambio?', a: 'No. Cada pieza es única y está customizada a mano, por eso no tiene cambio. Antes de comprar fijate su talle y sus medidas reales.' },
@@ -1225,7 +1259,7 @@ $('#calc-form').addEventListener('submit', e => {
   const q = shipQuote(prov, cp), sq = shipQuote(prov, cp, 'sucursal');
   buyer.provincia = prov; buyer.cp = cp; store.set('necca-buyer', buyer);
   $('#c-out').innerHTML = q.local
-    ? `<b>Envío en Rosario: ${quoteText(q)}</b><br><span class="small">Coordinamos el día por WhatsApp. También podés retirarlo gratis.</span>`
+    ? `<b>Envío en Rosario: ${quoteText(q)}</b><br><span class="small">El día y la hora se coordinan por WhatsApp. También podés retirarlo gratis en zona centro.</span>`
     : hasSuc()
       ? `<b>Envío a ${esc(prov)}</b><br>A domicilio: <b>${quoteText(q)}</b><br>A sucursal del Correo: <b>${quoteText(sq)}</b><br><span class="small">${q.price || sq.price || sq.free ? esc(shipCfg().nota) : 'Escribinos y te pasamos el costo exacto.'}</span>`
       : `<b>Envío a ${esc(prov)}: ${quoteText(q)}</b><br><span class="small">${q.price ? esc(shipCfg().nota) : 'Escribinos y te pasamos el costo exacto.'}</span>`;
@@ -1242,7 +1276,7 @@ const handle = v => String(v || '').trim().replace(/^https?:\/\/(www\.)?(instagr
 const DEFAULT_ABOUT = 'KAVANTIA nació en Rosario con una idea simple: que cada prenda exista una sola vez.\nCustomizamos denim y tops a mano, uno por uno: los diseños son únicos y no hay dos iguales.\nSi una pieza no está en tu talle, la hacemos por encargo con tus medidas.';
 const aboutText = a => !a || /prendas con historia|Por ahora trabajamos por encargo/.test(a) ? DEFAULT_ABOUT : a;
 function renderFooter() {
-  document.querySelectorAll('.an-free').forEach(x => { x.hidden = !sucGratis(); }); { const f = $('#info-free'); if (f) f.hidden = !sucGratis(); const cs = $('#comprar-ship'); if (cs) cs.innerHTML = (sucGratis() ? 'envío <b>gratis</b> a sucursal del Correo' : 'envío a sucursal del Correo') + ', envío a domicilio (con costo adicional) o retiro gratis en Rosario'; }
+  document.querySelectorAll('.an-free').forEach(x => { x.hidden = !sucGratis(); }); { const f = $('#info-free'); if (f) f.hidden = !sucGratis(); const cs = $('#comprar-ship'); if (cs) cs.innerHTML = (sucGratis() ? 'envío <b>gratis</b> a sucursal del Correo' : 'envío a sucursal del Correo') + ', envío a domicilio (con costo adicional) o retiro gratis en zona centro, Rosario'; }
   const c = data().contact || {};
   const ig = handle(c.instagram), tt = handle(c.tiktok), wa = waNumber();
   const links = [];
@@ -1312,7 +1346,7 @@ function renderProduct() {
       <div class="pv-accs">
         ${rows && !isJeanCat(p.cat) ? `<details class="pv-acc"><summary>Medidas de la prenda</summary><table class="measures"><thead><tr><th></th><th>S</th><th>M</th><th>L</th></tr></thead><tbody>${rows}</tbody></table></details>` : ''}
         ${isJeanCat(p.cat) ? `<details class="pv-acc"><summary>Talle y medidas</summary><p class="small" style="margin:8px 0 0">Cada jean es único y está customizado a mano, así que el calce cambia de uno a otro. Si está en stock, arriba ves su talle y sus medidas reales: comparalas con un jean tuyo que te quede bien. Si no está tu talle, encargá el tuyo con tus medidas.</p></details>` : `<details class="pv-acc"><summary>Tabla de talles</summary><table class="measures"><thead><tr><th>cm</th>${SIZES.map(s => `<th>${s}</th>`).join('')}</tr></thead><tbody><tr><td>Busto</td><td>80</td><td>84</td><td>88</td><td>92</td><td>96</td></tr><tr><td>Cintura</td><td>62</td><td>66</td><td>70</td><td>74</td><td>78</td></tr><tr><td>Cadera</td><td>86</td><td>90</td><td>94</td><td>98</td><td>102</td></tr></tbody></table></details>`}
-        <details class="pv-acc"><summary>Envíos</summary><ul class="pv-perks"><li>En Rosario, a domicilio o con retiro gratis</li><li>Al resto del país por Correo Argentino, a domicilio o a sucursal: 2 a 5 días hábiles</li><li>Cada pieza es única: no tiene cambio</li></ul></details>
+        <details class="pv-acc"><summary>Envíos</summary><ul class="pv-perks"><li>En Rosario, a domicilio o con retiro gratis en zona centro</li><li>Al resto del país por Correo Argentino, a domicilio o a sucursal: 2 a 5 días hábiles</li><li>Cada pieza es única: no tiene cambio</li></ul></details>
       </div>
       <a class="pv-share" href="https://wa.me/?text=${encodeURIComponent(p.name + ' ' + shareUrl)}" target="_blank" rel="noopener">Compartir por WhatsApp</a>
     </div>`;
@@ -1386,10 +1420,39 @@ function jeanGuideSVG() {
     ${ar(236, 54, 236, 348)}${lab(264, 201, 'Largo', 'text-anchor="middle" transform="rotate(-90 264 201)"')}
   </svg>`;
 }
+const BASE_TIROS = { bajo: 'Tiro bajo', medio: 'Tiro medio', alto: 'Tiro alto' };
+const basesAll = () => ((editing && draft ? draft : saved).bases || []).filter(b => b && b.img && b.talle);
+const basesFor = t => basesAll().filter(b => b.talle === t);
+const baseLabel = b => [b.code ? 'Base ' + b.code : 'Base', b.color, BASE_TIROS[b.tiro], b.corte].filter(Boolean).join(' · ');
+const baseMeas = b => JM.filter(([k]) => b.jm && b.jm[k]).map(([k, t]) => `<span><i>${t}</i>${esc(b.jm[k])} cm</span>`).join('');
+function encJeanHTML(p) {
+  const t = encVals.talle || '', list = t ? basesFor(t) : [];
+  const sel = list.find(b => b.id === encVals.base);
+  const cnt = z => basesFor(z).length;
+  const wa = waNumber();
+  return `<div class="enc-form enc-jean" id="enc-form">
+    <p class="enc-title">Encargá el tuyo</p>
+    <ol class="enc-steps"><li class="${t ? 'done' : 'on'}"><b>1</b>Tu talle</li><li class="${sel ? 'done' : t ? 'on' : ''}"><b>2</b>Tu base</li><li class="${sel ? 'on' : ''}"><b>3</b>Listo</li></ol>
+    <p class="small">Hago el diseño de <b>${esc(p.name)}</b> sobre un jean base en tu talle. Tarda aproximadamente 10 días.</p>
+    <div class="enc-q">¿Qué talle usás?</div>
+    <div class="enc-tsz" role="group" aria-label="Tu talle">${JEAN_SIZES.map(z => `<button type="button" data-enc-t="${z}" aria-pressed="${t === z}" ${cnt(z) ? '' : 'class="none"'}>${z}<small>${cnt(z) ? cnt(z) + (cnt(z) === 1 ? ' base' : ' bases') : 'consultar'}</small></button>`).join('')}</div>
+    ${t ? (list.length ? `<div class="enc-q">Elegí tu base · talle ${esc(t)}</div>
+    <div class="enc-bases">${list.map(b => `<button type="button" class="enc-base" data-enc-b="${esc(b.id)}" aria-pressed="${encVals.base === b.id}">
+      <span class="eb-ph"><img src="${esc(b.img)}" alt="" loading="lazy"><span class="eb-chk" aria-hidden="true"></span></span>
+      <span class="eb-tt">${esc(b.code ? 'Base ' + b.code : 'Base')}</span>
+      <span class="eb-tags">${[b.color, BASE_TIROS[b.tiro], b.corte].filter(Boolean).map(x => `<em>${esc(x)}</em>`).join('')}</span>
+      <span class="eb-m">${baseMeas(b)}</span>
+    </button>`).join('')}</div>` : `<div class="enc-empty">Ahora no tengo bases en talle ${esc(t)}. ${wa.length >= 8 ? `<a href="https://wa.me/${wa}?text=${encodeURIComponent('Hola Kavantia, quiero encargar ' + p.name + ' en talle ' + t)}" target="_blank" rel="noopener">Escribime por WhatsApp</a> y te consigo una.` : 'Escribime y te consigo una.'}</div>`) : ''}
+    ${sel ? `<label class="field"><span>Algo más que quieras contarme · opcional</span><input type="text" id="enc-nota" maxlength="140" value="${esc(encVals.nota || '')}" placeholder="Ej: lo quiero un poco más largo"></label>` : ''}
+    <div class="ed-msg err" id="enc-err" aria-live="polite"></div>
+    <button type="button" class="add" data-enc-add="${esc(p.id)}" ${sel ? '' : 'disabled'}>${sel ? 'Agregar encargo a la bolsa' : t ? 'Elegí una base' : 'Elegí tu talle'}</button>
+  </div>`;
+}
 function encFormHTML(p) {
+  if (isJeanCat(p.cat)) return encJeanHTML(p);
   return `<div class="enc-form" id="enc-form">
     <p class="enc-title">Encargá el tuyo</p>
-    <p class="small">Lo hacemos con el mismo diseño sobre otro jean, a tu medida. El tono o el corte pueden variar un poco. Tarda de 10 a 15 días. Medite con un centímetro, sin apretar.</p>
+    <p class="small">Lo hacemos con el mismo diseño sobre otro jean, a tu medida. El tono o el corte pueden variar un poco. Tarda aproximadamente 10 días. Medite con un centímetro, sin apretar.</p>
     <div class="kmg kmg-body">${bodyGuideSVG(ENC_F(p).filter(f => f[2]).map(f => f[0]))}</div>
     ${ENC_F(p).map(([k, t, req, h]) => `<label class="field"><span>${t}${k === 'talle' ? '' : ' (cm)'}${req ? '' : ' · opcional'}</span>${h && k !== 'talle' ? `<small class="enc-hint">${esc(h)}</small>` : ''}<input type="text" id="enc-${k}" inputmode="${k === 'talle' ? 'text' : 'numeric'}" maxlength="12" value="${esc(encVals[k] || '')}" placeholder="${k === 'talle' ? esc(h) : 'Ej: ' + ({ cintura: 72, cadera: 96, entrepierna: 78, altura: 165, busto: 88 }[k] || '')}"></label>`).join('')}
     <label class="field"><span>Algo más que quieras contarnos · opcional</span><input type="text" id="enc-nota" maxlength="140" value="${esc(encVals.nota || '')}" placeholder="Ej: lo quiero de tiro alto"></label>
@@ -1399,6 +1462,15 @@ function encFormHTML(p) {
 }
 function addEncargo(id, btn) {
   const p = findP(id); if (!p) { btn.textContent = 'Guardá los cambios primero'; return; }
+  if (isJeanCat(p.cat)) {
+    const b = basesAll().find(x => x.id === encVals.base && x.talle === encVals.talle);
+    if (!b) { $('#enc-err').textContent = 'Elegí tu talle y una base.'; return; }
+    const med = { talle: b.talle, baseId: b.id, base: baseLabel(b) };
+    const nota = String(($('#enc-nota') || {}).value || '').trim().slice(0, 140); if (nota) med.nota = nota;
+    cart.push({ id, size: 'ENC', color: colorSel(p), qty: 1, med });
+    store.set('necca-cart', cart); encFor = null; encVals = {}; renderProduct(); renderBag(); openBag();
+    return;
+  }
   const med = {};
   for (const [k, t, req] of ENC_F(p)) {
     const v = String(($('#enc-' + k) || {}).value || '').trim().replace(/\s+/g, ' ').slice(0, 12);
@@ -1447,7 +1519,7 @@ const PAY = {
   efectivo: { t: 'Efectivo', s: 'Pagás cuando retirás' }
 };
 const SHIP = {
-  retiro: { t: 'Retiro en Rosario (Santa Fe)', s: 'Gratis · solo si podés pasar a buscarlo por Rosario' },
+  retiro: { t: 'Retiro en zona centro, Rosario', s: 'Gratis · el día y la hora se coordinan por WhatsApp' },
   envio: { t: 'Envío a domicilio', s: 'En Rosario y a todo el país' }
 };
 const ICON = {
@@ -1582,7 +1654,7 @@ function renderBag() {
         ${photoHTML(p, 'thumb')}
         <div>
           <div class="l-name">${esc(p.name)}</div>
-          <div class="l-meta">${esc(l.color || colorSel(p))} · ${l.size === 'ENC' ? `Por encargo (10 a 15 días)<br>${medText(l.med)}` : `Talle ${l.size}`}</div>
+          <div class="l-meta">${esc(l.color || colorSel(p))} · ${l.size === 'ENC' ? `Por encargo (aprox. 10 días)<br>${medText(l.med)}` : `Talle ${l.size}`}</div>
           ${l.size === 'ENC' ? '' : `<div class="qty"><button type="button" data-dec="${i}" aria-label="Quitar uno">−</button><span>${l.qty}</span><button type="button" data-inc="${i}" aria-label="Sumar uno">+</button></div>`}
         </div>
         <div><div class="l-price">${peso(p.price * l.qty)}</div><button type="button" class="rm" data-rm="${i}">Quitar</button></div>
@@ -1598,7 +1670,7 @@ function renderBag() {
       <div class="choices">${choice('delivery', 'retiro', SHIP.retiro)}${choice('delivery', 'envio', sucGratis() ? { t: 'Envío', s: 'Gratis a sucursal del Correo · también a domicilio' } : hasSuc() ? { t: 'Envío', s: 'A domicilio o a sucursal del Correo · a todo el país' } : SHIP.envio)}</div>
       ${delivery ? `<div class="form ck-form">
         <label class="field"><span>Tu nombre</span><input type="text" id="b-nombre" autocomplete="name" value="${esc(buyer.nombre)}" placeholder="Nombre y apellido"></label>
-        ${delivery === 'retiro' ? `<label class="retiro-ok"><input type="checkbox" id="b-retiro-ok" ${retiroOk ? 'checked' : ''}><span>Confirmo que voy a retirar mi pedido <b>en la ciudad de Rosario, Santa Fe</b>. Coordinamos el punto y el horario por WhatsApp.</span></label>
+        ${delivery === 'retiro' ? `<label class="retiro-ok"><input type="checkbox" id="b-retiro-ok" ${retiroOk ? 'checked' : ''}><span>Confirmo que voy a retirar mi pedido <b>en zona centro, Rosario (Santa Fe)</b>. El día y la hora se coordinan por WhatsApp.</span></label>
         <p class="small">¿No sos de Rosario? Elegí “Envío”${sucGratis() ? ': a sucursal del Correo es gratis' : ''}.</p>` : ''}
         ${delivery === 'envio' ? `<div class="two">
           <label class="field"><span>Provincia</span><select id="b-provincia" autocomplete="address-level1">${PROVINCIAS.map(p => `<option ${p === buyer.provincia ? 'selected' : ''}>${p}</option>`).join('')}</select></label>
@@ -2194,6 +2266,56 @@ $('#ed-body').addEventListener('click', e => {
   renderFaqForm();
   if (d.fqAdd) { const i = $(`#fq-${edItem.length - 1}`); if (i) i.focus(); }
 });
+function renderBasesForm() {
+  const ts = JEAN_SIZES.map(z => `<option value="${z}">${z}</option>`).join('');
+  $('#ed-body').innerHTML = `<p class="small">Cargá los jeans base que tenés para encargos. La clienta elige su talle y ve las bases de ese talle con estas medidas. Cuando uses una, borrala con la ×.</p>
+  ${edItem.map((b, i) => `<div class="mg bs-row">
+    <div class="mg-head"><b style="flex:1;font-weight:400;letter-spacing:.2em;text-transform:uppercase;font-size:11px">Base ${esc(b.code || String(i + 1))}</b><button type="button" class="mini" data-bs-del="${i}" aria-label="Borrar base">×</button></div>
+    <div class="photo-row"><div class="photo-prev" id="bs-prev-${i}">${photoPreview(safeImg(b.img))}</div><div class="photo-actions"><label class="upload-btn">${b.img ? 'Cambiar foto' : 'Subir foto'}<input type="file" data-bs-file="${i}" accept="image/*"></label></div></div>
+    <div class="ed-msg" id="bs-msg-${i}" aria-live="polite"></div>
+    <div class="bs-grid">
+      <label class="field"><span>Código</span><input type="text" id="bs-code-${i}" value="${esc(b.code || '')}" maxlength="8" placeholder="Ej: 1"></label>
+      <label class="field"><span>Talle</span><select id="bs-talle-${i}">${ts.replace(`value="${b.talle}"`, `value="${b.talle}" selected`)}</select></label>
+      <label class="field"><span>Color</span><input type="text" id="bs-color-${i}" value="${esc(b.color || '')}" maxlength="24" placeholder="Ej: Gris"></label>
+      <label class="field"><span>Tiro</span><select id="bs-tiro-${i}"><option value="">—</option>${Object.entries(BASE_TIROS).map(([k, v]) => `<option value="${k}" ${b.tiro === k ? 'selected' : ''}>${v}</option>`).join('')}</select></label>
+      <label class="field bs-wide"><span>Corte / características</span><input type="text" id="bs-corte-${i}" value="${esc(b.corte || '')}" maxlength="40" placeholder="Ej: Recto, elastizado"></label>
+      ${JM.map(([k, t]) => `<label class="field"><span>${t} (cm)</span><input type="text" inputmode="decimal" id="bs-${k}-${i}" value="${esc((b.jm && b.jm[k]) || '')}" maxlength="6"></label>`).join('')}
+    </div>
+  </div>`).join('')}
+  <button type="button" class="ghost" data-bs-add="1">+ Agregar base</button>`;
+}
+function syncBasesForm() {
+  edItem.forEach((b, i) => {
+    const v = id => { const el = $('#' + id); return el ? el.value.trim() : ''; };
+    if (!$('#bs-talle-' + i)) return;
+    b.code = v('bs-code-' + i).slice(0, 8); b.talle = v('bs-talle-' + i); b.color = v('bs-color-' + i).slice(0, 24); b.tiro = v('bs-tiro-' + i); b.corte = v('bs-corte-' + i).slice(0, 40);
+    b.jm = {}; JM.forEach(([k]) => { const x = v(`bs-${k}-${i}`).replace(',', '.').slice(0, 6); if (x) b.jm[k] = x; });
+  });
+}
+function openBasesEditor() {
+  edMode = 'bases';
+  edItem = clone(draft.bases || []);
+  $('#ed-title').textContent = 'Bases para encargos';
+  renderBasesForm();
+  $('#ed-foot').innerHTML = '<div class="ed-msg err" id="ed-err"></div><button type="button" class="cta" id="ed-done">Listo</button>';
+  $('#editor').hidden = false; syncScrim();
+}
+$('#ed-body').addEventListener('click', e => {
+  if (edMode !== 'bases') return;
+  const b = e.target.closest('button'); if (!b) return;
+  syncBasesForm();
+  if (b.dataset.bsAdd) edItem.push({ id: 'b' + Date.now().toString(36), code: String(edItem.length + 1), talle: '38', color: '', tiro: '', corte: '', img: '', jm: {} });
+  else if (b.dataset.bsDel) edItem.splice(+b.dataset.bsDel, 1);
+  else return;
+  renderBasesForm();
+});
+$('#ed-body').addEventListener('change', async e => {
+  if (edMode !== 'bases' || !e.target.dataset || e.target.dataset.bsFile == null) return;
+  const i = +e.target.dataset.bsFile; syncBasesForm();
+  const url = await uploadPhoto(e.target.files && e.target.files[0], $('#bs-msg-' + i));
+  e.target.value = '';
+  if (url) { edItem[i].img = url; $('#bs-prev-' + i).innerHTML = photoPreview(url); }
+});
 function openShipEditor() {
   edMode = 'ship';
   edItem = clone(shipCfg()); edItem.prov = Object.assign({}, edItem.prov); edItem.suc = Object.assign({}, edItem.suc);
@@ -2320,6 +2442,10 @@ $('#ed-foot').addEventListener('click', e => {
       const suc = {};
       PROVINCIAS.forEach((p, i) => { const v = n($(`#sh-p-${i}`).value); if (v) prov[p] = v; const w = n($(`#sh-s-${i}`).value); if (w) suc[p] = w; });
       draft.ship = { local: $('#sh-local').value.replace(/[^0-9, ]/g, '').trim().slice(0, 200), nota: $('#sh-nota').value.trim().slice(0, 160), prov, suc, sucPago: !$('#sh-suc-gratis').checked };
+    } else if (edMode === 'bases') {
+      syncBasesForm();
+      if (edItem.some(b => !b.img)) { $('#ed-err').textContent = 'Cada base necesita su foto (o borrala con la ×).'; return; }
+      draft.bases = edItem;
     } else if (edMode === 'faq') {
       syncFaqForm();
       const faq = edItem.filter(x => x.q || x.a);
@@ -2397,6 +2523,7 @@ $('#ed-body').addEventListener('click', async e => {
 $('#eb-menu').addEventListener('click', openMenuEditor);
 $('#eb-faq').addEventListener('click', openFaqEditor);
 $('#eb-ship').addEventListener('click', openShipEditor);
+$('#eb-bases').addEventListener('click', openBasesEditor);
 $('#eb-exit').addEventListener('click', () => {
   if (!changes) { exitEdit(); return; }
   setBarMsg(`<b>¿Salir sin guardar?</b>Vas a perder ${changes} ${changes === 1 ? 'cambio' : 'cambios'}. <button type="button" id="eb-discard" style="margin-left:8px">Descartar</button> <button type="button" id="eb-keep">Seguir editando</button>`, true);
@@ -2495,6 +2622,10 @@ $('#pv').addEventListener('click', e => {
   if (sw && pvId) { pickedColor[pvId] = sw.dataset.color; renderProduct(); renderGrid(); return; }
   const th = e.target.closest('[data-ph]');
   if (th) { pvPhoto = +th.dataset.ph; renderProduct(); return; }
+  const et = e.target.closest('[data-enc-t]');
+  if (et && pvId) { if (encVals.talle !== et.dataset.encT) { encVals.talle = et.dataset.encT; encVals.base = ''; } renderProduct(); const g = $('.enc-bases') || $('.enc-empty'); if (g) g.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); return; }
+  const eb = e.target.closest('[data-enc-b]');
+  if (eb && pvId) { encVals.base = eb.dataset.encB; renderProduct(); const a = $('#enc-form [data-enc-add]'); if (a) a.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); return; }
   const ea = e.target.closest('[data-enc-add]');
   if (ea && pvId) { addEncargo(pvId, ea); return; }
   const en = e.target.closest('[data-enc]');

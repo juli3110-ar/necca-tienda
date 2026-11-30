@@ -66,6 +66,16 @@ export function cleanState(input) {
       q: str(x && x.q, 140),
       a: String(x && x.a != null ? x.a : '').replace(/\r/g, '').trim().slice(0, 1200)
     })).filter(x => x.q && x.a) } : {}),
+    bases: (Array.isArray(s.bases) ? s.bases : []).slice(0, 120).map(b => ({
+      id: str(b && b.id, 40).replace(/[^A-Za-z0-9_-]/g, '') || 'b' + Math.random().toString(36).slice(2, 10),
+      code: str(b && b.code, 8),
+      talle: ['34', '36', '38', '40', '42', '44', '46'].includes(String(b && b.talle)) ? String(b.talle) : '',
+      color: str(b && b.color, 24),
+      tiro: ['bajo', 'medio', 'alto'].includes(b && b.tiro) ? b.tiro : '',
+      corte: str(b && b.corte, 40),
+      img: safeImg(b && b.img),
+      jm: Object.fromEntries(['cintura', 'cadera', 'tiro', 'largo'].map(k => [k, str(b && b.jm && b.jm[k], 6)]).filter(x => x[1]))
+    })).filter(b => b.img && b.talle),
     hero: {
       img: safeImg(hero.img),
       alt: str(hero.alt, 160),
