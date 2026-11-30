@@ -72,6 +72,7 @@ export function cleanState(input) {
       eyebrow: str(hero.eyebrow, 60),
       title: str(hero.title, 60),
       banner: safeImg(hero.banner),
+      video: /\.(mp4|webm)$/i.test(safeImg(hero.video)) ? safeImg(hero.video) : '',
       btxt: str(hero.btxt, 60)
     },
     contact: {
