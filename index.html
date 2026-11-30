@@ -601,10 +601,22 @@ footer{border-top:0!important}
 .foot-cols h3{display:none}
 .foot-cols button,.foot-cols a{font:300 9.5px var(--body)!important;letter-spacing:.32em!important;text-transform:uppercase;color:var(--muted)!important}
 .foot-bottom{justify-content:center!important;border-top:0!important;font-size:10px!important;letter-spacing:.1em}
-@media(min-width:760px){.grid>*{order:2}.grid>.card:nth-child(-n+3),.grid>.camp-band{order:1}.grid{gap:50px 14px!important}.camp-band{margin:0}.camp-band img{aspect-ratio:21/9;object-position:50% 30%}}
+@media(min-width:760px){.grid{gap:50px 14px!important}.camp-band{margin:0}.camp-band img{aspect-ratio:21/9;object-position:50% 30%}}
 
 .card.m-full{grid-column:1/-1}.card.m-full .ph{aspect-ratio:4/5!important}
 @media(min-width:760px){.grid{grid-template-columns:repeat(6,minmax(0,1fr))!important}.grid>.card{grid-column:span 2}.grid>.card.m-full{grid-column:span 2}.grid>.card.m-full .ph{aspect-ratio:3/4!important}.grid>.card.d-half{grid-column:span 3}.grid>.card.d-half .ph{aspect-ratio:4/5!important}.grid>.card.d-full{grid-column:1/-1}.grid>.card.d-full{grid-column:2/span 4}.grid>.card.d-full .ph{aspect-ratio:4/5!important}.grid>.card.d-full .ph img{object-position:50% 40%}.add-card{grid-column:span 2}}
+
+.camp-band{grid-column:1/-1!important;position:relative;overflow:hidden;margin:0 calc(50% - 50vw)!important;width:100vw}
+.camp-band .cb-bg{display:none}
+.camp-band img{width:100%;aspect-ratio:4/5!important;object-fit:cover;object-position:50% 30%;display:block;position:relative}
+.camp-band span{z-index:2}
+.cb-d{display:none!important}
+@media(min-width:760px){
+ .cb-m{display:none!important}.cb-d{display:block!important;height:82vh;min-height:520px;max-height:900px}
+ .camp-band img{position:relative;height:100%;width:100%;aspect-ratio:auto!important;object-fit:cover;object-position:50% 40%}
+ .camp-band span{left:50%;transform:translateX(-50%);bottom:22px;white-space:nowrap}
+}
+html,body{overflow-x:clip}
 </style>
 </head>
 <body>
@@ -1094,8 +1106,12 @@ function renderGrid() {
   });
   { const h = data().hero || {}, bimg = safeImg(h.banner);
     if (bimg && cat === 'all' && cards.length >= 4) {
-      const at = 4;
-      cards.splice(at, 0, `<div class="camp-band"><img src="${esc(bimg)}" alt="" loading="lazy">${h.btxt ? `<span>${esc(h.btxt)}</span>` : ''}</div>`);
+      const band = v => `<div class="camp-band ${v}"><div class="cb-bg" style="background-image:url('${esc(bimg)}')"></div><img src="${esc(bimg)}" alt="" loading="lazy">${h.btxt ? `<span>${esc(h.btxt)}</span>` : ''}</div>`;
+      const n = cards.length, atD = Math.max(3, Math.round(n / 6) * 3), atM = Math.max(2, Math.round(n / 4) * 2);
+      const out = cards.slice();
+      out.splice(Math.min(atD, n), 0, band('cb-d'));
+      out.splice(Math.min(atM, n) + (atM >= Math.min(atD, n) ? 1 : 0), 0, band('cb-m'));
+      cards.length = 0; out.forEach(x => cards.push(x));
     } }
   const addCard = editing ? '<button type="button" class="add-card" id="add-prod">+ Agregar prenda</button>' : '';
   $('#grid').innerHTML = addCard + (cards.join('') || (editing ? '' : (fSize || fColor || fPrice || gridQuery ? '<p class="empty-grid">No hay prendas con esa búsqueda o esos filtros.</p>' : '<p class="empty-grid soon">Próximamente</p>')));
