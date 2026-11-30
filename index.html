@@ -568,7 +568,7 @@ body.editing { padding-bottom: 120px; }
 .card .name,.card h3{font-weight:300!important;letter-spacing:.2em!important;text-transform:uppercase;font-size:11px!important}
 .price{font-weight:300!important;letter-spacing:.12em;font-size:12px!important}
 .ph{aspect-ratio:3/4!important;border-radius:0!important}
-.hero-img video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.photo-prev video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero-img video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.hero-img .hero-side{display:none}@media(min-width:760px){.hero-img:has(.hero-side) video{width:50%}.hero-img .hero-side{display:block;left:50%!important;width:50%!important}}.photo-prev video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .howline{display:flex;justify-content:center;align-items:center;gap:12px;flex-wrap:wrap;padding:20px 16px;border-bottom:1px solid transparent;border-image:var(--silver) 1}
 .howline button{border:0;background:none;color:var(--muted);font:300 9.5px var(--body);letter-spacing:.32em;text-transform:uppercase;padding:4px 0}
 .howline i{font-style:normal;background:var(--silver);-webkit-background-clip:text;background-clip:text;color:transparent;font-size:10px}
@@ -602,6 +602,9 @@ footer{border-top:0!important}
 .foot-cols button,.foot-cols a{font:300 9.5px var(--body)!important;letter-spacing:.32em!important;text-transform:uppercase;color:var(--muted)!important}
 .foot-bottom{justify-content:center!important;border-top:0!important;font-size:10px!important;letter-spacing:.1em}
 @media(min-width:760px){.grid>*{order:2}.grid>.card:nth-child(-n+3),.grid>.camp-band{order:1}.grid{gap:50px 14px!important}.camp-band{margin:0}.camp-band img{aspect-ratio:21/9;object-position:50% 30%}}
+
+.card.m-full{grid-column:1/-1}.card.m-full .ph{aspect-ratio:4/5!important}
+@media(min-width:760px){.grid{grid-template-columns:repeat(6,minmax(0,1fr))!important}.grid>.card{grid-column:span 2}.grid>.card.m-full{grid-column:span 2}.grid>.card.m-full .ph{aspect-ratio:3/4!important}.grid>.card.d-half{grid-column:span 3}.grid>.card.d-half .ph{aspect-ratio:4/5!important}.grid>.card.d-full{grid-column:1/-1}.grid>.card.d-full{grid-column:2/span 4}.grid>.card.d-full .ph{aspect-ratio:4/5!important}.grid>.card.d-full .ph img{object-position:50% 40%}.add-card{grid-column:span 2}}
 </style>
 </head>
 <body>
@@ -999,7 +1002,7 @@ function renderHero() {
   if (h && h.eyebrow === 'Colección verano' && h.title === 'Nueva temporada') h = Object.assign({}, h, { eyebrow: 'Denim y tops customizados a mano', title: 'Cada pieza existe una sola vez' });
   const img = safeImg(h.img);
   $('#hero').innerHTML = `
-    <div class="hero-img">${safeVid(h.video) ? `<video src="${esc(safeVid(h.video))}" ${img ? `poster="${esc(img)}"` : ''} autoplay muted loop playsinline preload="auto" aria-label="${esc(h.alt || 'Video de portada de Kavantia')}"></video>` : img ? `<img src="${esc(img)}" alt="${esc(h.alt || 'Foto de portada de Kavantia')}">` : '<span class="hero-ph">Foto de portada</span>'}</div>
+    <div class="hero-img">${safeVid(h.video) ? `<video src="${esc(safeVid(h.video))}" autoplay muted loop playsinline preload="auto" aria-label="${esc(h.alt || 'Video de portada de Kavantia')}"></video>${img ? `<img class="hero-side" src="${esc(img)}" alt="${esc(h.alt || 'Foto de portada de Kavantia')}">` : ''}` : img ? `<img src="${esc(img)}" alt="${esc(h.alt || 'Foto de portada de Kavantia')}">` : '<span class="hero-ph">Foto de portada</span>'}</div>
     <div class="hero-text">
       <span class="eyebrow">${esc(h.eyebrow)}</span>
       <h1 class="hero-title">${esc(h.title)}</h1>
@@ -1062,12 +1065,14 @@ function renderGrid() {
   Object.keys(picked).forEach(id => { const p = data().products.find(x => x.id === id); if (!p || !sizeInfo(p, picked[id]).ok) delete picked[id]; });
   renderToolbar();
   const list = shownProducts();
-  const cards = list.map(p => {
+  const nC = list.length, dRem = nC % 3, mRem = nC % 2;
+  const fillCls = gi => (dRem === 1 && nC >= 4 && gi >= nC - 4 ? ' d-half' : '') + (dRem === 1 && nC === 1 ? ' d-full' : '') + (dRem === 2 && gi >= nC - 2 ? ' d-half' : '') + (mRem === 1 && gi === nC - 1 ? ' m-full' : '');
+  const cards = list.map((p, gi) => {
     const ss = stockSizes(p);
     if (ss.length === 1 && !picked[p.id]) picked[p.id] = ss[0];
     const sel = picked[p.id];
     const rows = (p.m || []).filter(r => r && r[0]).map(r => `<tr><td>${esc(r[0])}</td><td>${esc(r[1])}</td><td>${esc(r[2])}</td><td>${esc(r[3])}</td></tr>`).join('');
-    return `<article class="card" data-id="${esc(p.id)}">
+    return `<article class="card${fillCls(gi)}" data-id="${esc(p.id)}">
       ${editing ? `<button type="button" class="ed-card" data-edit="${esc(p.id)}">Editar</button>${cat === 'all' ? `<div class="mv"><button type="button" data-mv="-1" aria-label="Mover antes" ${data().products[0] === p ? 'disabled' : ''}>←</button><button type="button" data-mv="1" aria-label="Mover después" ${data().products.at(-1) === p ? 'disabled' : ''}>→</button></div>` : ''}` : ''}
       <button type="button" class="open-link" data-open="${esc(p.id)}" aria-label="Ver ${esc(p.name)}">${photoHTML(p, 'ph')}</button>
       <div>
@@ -1981,7 +1986,7 @@ function openHeroEditor() {
         <div class="photo-prev" id="ed-prev4">${safeVid(edItem.video) ? `<video src="${esc(safeVid(edItem.video))}" muted playsinline></video>` : '<span>Sin video</span>'}</div>
         <div class="photo-actions"><label class="upload-btn">Subir video<input type="file" id="ed-file4" accept="video/mp4,video/webm"></label><button type="button" class="link-btn" id="ed-rmvideo" ${edItem.video ? '' : 'hidden'}>Quitar</button></div>
       </div>
-      <p class="small" style="margin:6px 0 0">MP4, de 5 a 10 segundos, sin sonido y de menos de 4 MB. La foto de arriba se ve mientras carga.</p>
+      <p class="small" style="margin:6px 0 0">MP4, de 5 a 10 segundos, sin sonido y de menos de 4 MB. En la compu el video va a la izquierda y la foto de portada a la derecha; en el celu se ve solo el video.</p>
       <div class="ed-msg" id="ed-msg4" aria-live="polite"></div>
     </div>
     <label class="field"><span>Texto chico</span><input type="text" id="ed-eyebrow" value="${esc(edItem.eyebrow)}" placeholder="Ej: Colección verano"></label>
